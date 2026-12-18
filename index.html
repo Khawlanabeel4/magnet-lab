@@ -40,6 +40,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 /* lab */
 #lab{padding:0}
 #cam,#fake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam.mir{transform:scaleX(-1)}
+#load{position:absolute;z-index:6;left:50%;bottom:14px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px;display:none}
 #fake{background:linear-gradient(#cfe3f7 0 42%,#b98552 42% 44%,#d9a066 44%);display:block}
 #fake::after{content:"";position:absolute;left:0;right:0;top:44%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(120,70,30,.12) 120px 124px)}
 .bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(rgba(15,36,68,.92),rgba(15,36,68,0))}
@@ -122,7 +124,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   </div>
   <div class="bubble">أهلًا يا بطل! أنا المغناطيس العجيب 👋 هيا نكتشف معًا ماذا أجذب!</div>
   <h1>مختبر المغناطيس العجيب</h1>
-  <div class="how"><span><b>🤔</b>أتوقّع</span><span><b>🧲</b>أجرّب</span><span><b>🧺</b>أصنّف</span></div>
+  <div class="how"><span><b>✋</b>أحرّك المغناطيس بيدي</span><span><b>👀</b>ألاحظ</span><span><b>💡</b>أعرف السبب</span></div>
   <button id="goLab">▶️ ابدأ اللعب</button>
 </section>
 
@@ -131,7 +133,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div id="fake"></div>
   <video id="cam" playsinline muted autoplay hidden></video>
   <div class="bar"><button class="icon" id="home1" aria-label="الرئيسية">🏠</button><span class="t">تحدّي الجذب العجيب 🧲</span><span class="pill" id="count">٠ من ٨</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></div>
-  <div id="hint">انقر على أي جسم لتبدأ التجربة 👆</div>
+  <div id="hint">حرّك يدك أمام الكاميرا، فيتحرّك المغناطيس معها ✋</div>
+  <div id="load">⏳ جاري تجهيز تتبّع اليد…</div>
   <div id="objs"></div>
   <div class="bins">
     <div class="bin y" id="binY" data-y="1"><h3>🧲 يجذبها المغناطيس</h3><div class="in"></div></div>
@@ -154,23 +157,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </section>
 
 <!-- SHEETS -->
-<div class="sheet" id="sPred"><div class="card">
-  <div class="big" id="pIcon"></div>
-  <h2 id="pQ"></h2>
-  <p>توقّع قبل أن تجرّب:</p>
-  <div class="row"><button class="b1" data-p="1">نعم، سينجذب 🧲</button><button class="bo" data-p="0">لا، لن ينجذب 🚫</button></div>
-</div></div>
-
-<div class="sheet" id="sObs"><div class="card">
-  <div class="big" id="oIcon"></div>
-  <h2 id="oT"></h2>
-  <p id="oP"></p>
-  <div class="row"><button class="b2" id="oNext">الآن ضعه في السلة المناسبة 🧺</button></div>
-</div></div>
-
 <div class="sheet" id="sRes"><div class="card">
   <div class="big" id="rIcon"></div>
   <h2 id="rT"></h2>
+  <p id="rB" style="font-weight:800"></p>
   <p class="why" id="rW"></p>
   <div class="row"><button class="b2" id="rNext">التالي ⬅️</button></div>
 </div></div>
@@ -187,8 +177,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div class="sheet" id="sCam"><div class="card">
   <div class="big">📷</div>
   <h2>افتح الكاميرا</h2>
-  <p>وجّه الكاميرا نحو طاولتك، فتظهر الأجسام والمغناطيس فوقها.</p>
-  <div class="row"><button class="b1" id="camYes">افتح الكاميرا</button><button class="bo" id="camNo">جرّب بدون كاميرا</button></div>
+  <p>قف أمام الكاميرا، وارفع يدك، وحرّكها: سيتحرّك المغناطيس مع يدك ✋🧲</p>
+  <div class="row"><button class="b1" id="camYes">افتح الكاميرا</button><button class="bo" id="camNo">ألعب بإصبعي على الشاشة</button></div>
 </div></div>
 
 <!-- DRAWINGS -->
@@ -219,16 +209,18 @@ const OBJS = [
   {id:"screw", name:"البرغي",          short:"برغي",          yes:1, mat:"الحديد"},
   {id:"can",   name:"علبة الألمنيوم",  short:"علبة ألمنيوم",  yes:0, mat:"الألمنيوم"}
 ];
+const made = o => o.f?"مصنوعة":"مصنوع";
 const why = o => o.yes
-  ? `${o.name} ${o.f?"مصنوعة":"مصنوع"} من ${o.mat}، والمغناطيس يجذب الحديد.`
+  ? `${o.name} ${made(o)} من ${o.mat}، والمغناطيس يجذب الحديد.`
   : o.id==="can" ? "علبة الألمنيوم مصنوعة من معدن، لكن المغناطيس لا يجذب كل المعادن، فهو لا يجذب الألمنيوم."
-  : `${o.name} ${o.f?"مصنوعة":"مصنوع"} من ${o.mat}، والمغناطيس لا يجذب ${o.mat}.`;
+  : `${o.name} ${made(o)} من ${o.mat}، والمغناطيس لا يجذب ${o.mat}.`;
 const POS = [[29,56],[43,56],[57,56],[71,56],[29,82],[43,82],[57,82],[71,82]];
 const AR = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const $ = id => document.getElementById(id);
-const mag=$("mag"), lab=$("lab");
+const mag=$("mag"), lab=$("lab"), video=$("cam");
 
-let cur=null, pred=null, phase="pick", busy=false, sound=true, done={}, stream=null, actx=null;
+let cur=null, busy=false, sound=true, done={}, stream=null, actx=null, auto=null;
+let hands=null, handOn=false, mirror=false, lastT=-1, sm=null, raf=0;
 
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));}
 function sheet(id,on){$(id).classList.toggle("on",on);}
@@ -250,121 +242,73 @@ function tone(kind){
 }
 const pic = (id,w) => `<svg viewBox="0 0 100 100" width="${w}" height="${w}"><use href="#${id}"/></svg>`;
 const el = i => $("o-"+OBJS[i].id);
-function place(i){ el(i).style.left=POS[i][0]+"%"; el(i).style.top=POS[i][1]+"%"; }
 function setPct(node,x,y){const L=lab.getBoundingClientRect(); node.style.left=((x-L.left)/L.width*100)+"%"; node.style.top=((y-L.top)/L.height*100)+"%";}
 
 function build(){
   $("objs").innerHTML = OBJS.map((o,i)=>`<div class="obj" id="o-${o.id}" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%">${pic(o.id,"100%")}<span class="nm">${o.short}</span></div>`).join("");
   document.querySelectorAll(".bin .in").forEach(b=>b.innerHTML="");
-  document.querySelectorAll(".obj").forEach(n=>{
-    n.addEventListener("click",()=>pick(+n.dataset.i));
-    n.addEventListener("pointerdown",objDown);
-  });
-  done={}; cur=null; pred=null; phase="pick"; busy=false; count(); magHome(false); bins(false);
-  hint("انقر على أي جسم لتبدأ التجربة 👆");
+  done={}; cur=null; busy=false; count(); magHome();
 }
 function count(){$("count").textContent=AR(Object.keys(done).length)+" من "+AR(OBJS.length);}
-function bins(on){document.querySelectorAll(".bin").forEach(b=>b.classList.toggle("ready",on));}
+function magHome(){mag.style.left="50%";mag.style.top="36%";}
 
-// 1) pick + predict
-function pick(i){
-  if(phase!=="pick"||busy||done[OBJS[i].id]) return;
-  cur=i; pred=null; tone("tap");
-  document.querySelectorAll(".obj").forEach(e=>e.classList.toggle("sel",+e.dataset.i===i));
-  $("pIcon").innerHTML=pic(OBJS[i].id,70);
-  $("pQ").textContent=`هل سيجذب المغناطيسُ ${OBJS[i].name}؟`;
-  sheet("sPred",true); speak(`هل سيجذب المغناطيس ${OBJS[i].name}؟ توقّع قبل أن تجرّب.`);
-}
-document.querySelectorAll("#sPred [data-p]").forEach(b=>b.addEventListener("click",()=>{
-  pred=+b.dataset.p; sheet("sPred",false); phase="test";
-  hint(`اسحب المغناطيس بإصبعك نحو ${OBJS[cur].name} 🧲`);
-  mag.classList.add("go"); speak(`اسحب المغناطيس نحو ${OBJS[cur].name}`);
-}));
-
-// 2) test with magnet
-function magHome(anim){mag.classList.toggle("back",!!anim);mag.style.left="50%";mag.style.top="36%";}
+// ---- move the magnet: by hand (camera) or by finger (touch) ----
+function moveMag(x,y){ setPct(mag,x,y); test(); }
 let mdrag=false, off=[0,0];
 mag.addEventListener("pointerdown",e=>{
-  if(busy) return; mdrag=true; mag.classList.remove("back");
+  if(busy) return; mdrag=true;
   try{mag.setPointerCapture(e.pointerId);}catch(_){}
   const r=mag.getBoundingClientRect(); off=[e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)];
 });
-mag.addEventListener("pointermove",e=>{ if(!mdrag) return; setPct(mag,e.clientX-off[0],e.clientY-off[1]); test(); });
+mag.addEventListener("pointermove",e=>{ if(mdrag) moveMag(e.clientX-off[0],e.clientY-off[1]); });
 const mstop=()=>{mdrag=false;}; mag.addEventListener("pointerup",mstop); mag.addEventListener("pointercancel",mstop);
+
 function tip(){const r=mag.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.9];}
 function test(){
-  if(phase!=="test"||busy) return;
-  const r=el(cur).getBoundingClientRect(), [tx,ty]=tip();
-  if(Math.hypot(tx-(r.left+r.width/2),ty-(r.top+r.width/2)) < Math.max(70,r.width*.9)) react(tx,ty);
-}
-function react(tx,ty){
-  busy=true; mdrag=false; mag.classList.remove("go");
-  const o=OBJS[cur], n=el(cur);
-  if(o.yes){ setPct(n,tx,ty+n.offsetWidth*.35); tone("yes"); }
-  else { n.classList.add("wig"); tone("no"); setTimeout(()=>n.classList.remove("wig"),500); }
-  setTimeout(observe,o.yes?750:850);
-}
-function observe(){
-  const o=OBJS[cur], right=pred===o.yes;
-  $("oIcon").textContent = o.yes?"🧲✨":"🚫";
-  $("oT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
-  $("oP").textContent = right?"توقّعك صحيح 👍":"توقّعك لم يكن صحيحًا، والتجربة أخبرتنا بالجواب 👀";
-  sheet("sObs",true); speak($("oT").textContent+". "+$("oP").textContent+". الآن ضعه في السلة المناسبة.");
-}
-
-// 3) sort into a basket
-$("oNext").addEventListener("click",()=>{
-  sheet("sObs",false); place(cur); magHome(true);
-  phase="sort"; busy=false; bins(true);
-  hint(`اسحب ${OBJS[cur].name} بإصبعك إلى السلة المناسبة 🧺`);
-});
-let odrag=null, ooff=[0,0];
-function objDown(e){
-  const i=+e.currentTarget.dataset.i;
-  if(phase!=="sort"||i!==cur||busy) return;
-  e.preventDefault(); odrag=e.currentTarget; odrag.classList.add("drag");
-  try{odrag.setPointerCapture(e.pointerId);}catch(_){}
-  const r=odrag.getBoundingClientRect(); ooff=[e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)];
-  odrag.addEventListener("pointermove",objMove); odrag.addEventListener("pointerup",objUp); odrag.addEventListener("pointercancel",objUp);
-}
-function overBin(x,y){return [...document.querySelectorAll(".bin")].find(b=>{const r=b.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom;});}
-function objMove(e){
-  if(!odrag) return; const x=e.clientX-ooff[0], y=e.clientY-ooff[1]; setPct(odrag,x,y);
-  const b=overBin(x,y); document.querySelectorAll(".bin").forEach(k=>k.classList.toggle("over",k===b));
-}
-function objUp(e){
-  if(!odrag) return; const n=odrag; odrag=null; n.classList.remove("drag");
-  n.removeEventListener("pointermove",objMove); n.removeEventListener("pointerup",objUp); n.removeEventListener("pointercancel",objUp);
-  document.querySelectorAll(".bin").forEach(k=>k.classList.remove("over"));
-  const b=overBin(e.clientX-ooff[0],e.clientY-ooff[1]);
-  if(!b){ place(cur); return; }
-  sorted(+b.dataset.y,b);
-}
-function sorted(y,b){
-  const o=OBJS[cur]; busy=true;
-  if(y===o.yes){
-    tone("yes"); el(cur).style.display="none";
-    b.querySelector(".in").insertAdjacentHTML("beforeend",pic(o.id,34));
-    $("rIcon").textContent="✅"; $("rT").textContent="صحيح! وضعته في السلة المناسبة.";
-    $("rW").textContent=why(o); $("rNext").textContent="التالي ⬅️"; $("rNext").dataset.ok="1";
-  } else {
-    tone("no"); place(cur);
-    $("rIcon").textContent="🤔"; $("rT").textContent="فكّر مرة أخرى!";
-    $("rW").textContent=`هل جذب المغناطيسُ ${o.name} عندما قرّبته منه؟ اسحبه إلى السلة الأخرى.`;
-    $("rNext").textContent="حاول مرة أخرى 🔁"; $("rNext").dataset.ok="0";
+  if(busy) return;
+  const [tx,ty]=tip();
+  for(let i=0;i<OBJS.length;i++){
+    if(done[OBJS[i].id]) continue;
+    const r=el(i).getBoundingClientRect();
+    if(Math.hypot(tx-(r.left+r.width/2),ty-(r.top+r.width/2)) < Math.max(55,r.width*.75)){ react(i,tx,ty); return; }
   }
-  sheet("sRes",true); speak($("rT").textContent+" "+$("rW").textContent);
 }
-$("rNext").addEventListener("click",()=>{
-  sheet("sRes",false); busy=false;
-  if($("rNext").dataset.ok!=="1"){ hint(`اسحب ${OBJS[cur].name} إلى السلة المناسبة 🧺`); return; }
-  done[OBJS[cur].id]=1; count(); bins(false); cur=null; phase="pick";
-  const left=OBJS.length-Object.keys(done).length;
-  hint(left?`رائع! بقي ${AR(left)} ${left>2?"أجسام":"جسم"}. انقر على جسم آخر 👆`:"أنهيت التجربة! 🎉");
-  if(!left) setTimeout(challenge,500);
-});
 
-// 4) challenge
+// ---- the experiment: attract or not, then the object goes to its basket ----
+function react(i,tx,ty){
+  busy=true; mdrag=false; cur=i;
+  const o=OBJS[i], n=el(i);
+  if(o.yes){ setPct(n,tx,ty+n.offsetWidth*.35); tone("yes"); hint(`المغناطيس جذب ${o.name}! 🧲`); }
+  else { n.classList.add("wig"); tone("no"); hint(`المغناطيس لم يجذب ${o.name}`); setTimeout(()=>n.classList.remove("wig"),500); }
+  setTimeout(()=>toBin(i),1100);
+}
+function toBin(i){
+  const o=OBJS[i], n=el(i), b=$(o.yes?"binY":"binN"), r=b.getBoundingClientRect();
+  n.style.transition="left .7s ease-in-out, top .7s ease-in-out, transform .7s";
+  setPct(n,r.left+r.width/2,r.top+r.height*.6); n.style.transform="translate(-50%,-50%) scale(.6)";
+  setTimeout(()=>{
+    n.style.display="none"; b.querySelector(".in").insertAdjacentHTML("beforeend",pic(o.id,34));
+    done[o.id]=1; count(); result(o);
+  },750);
+}
+function result(o){
+  $("rIcon").textContent = o.yes?"🧲✨":"🚫";
+  $("rT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
+  $("rB").textContent = `ذهب إلى سلة: ${o.yes?"🧲 يجذبها المغناطيس":"🚫 لا يجذبها المغناطيس"}`;
+  $("rW").textContent = "💡 السبب: "+why(o);
+  sheet("sRes",true); speak($("rT").textContent+". السبب: "+why(o));
+  clearTimeout(auto); auto=setTimeout(next,9000);
+}
+function next(){
+  clearTimeout(auto); if(!$("sRes").classList.contains("on")) return;
+  sheet("sRes",false); magHome();
+  const left=OBJS.length-Object.keys(done).length;
+  if(left){ hint(`رائع! بقي ${AR(left)} ${left>2?"أجسام":"جسم"}. قرّب المغناطيس من جسم آخر ✋🧲`); setTimeout(()=>{busy=false;},600); }
+  else { hint("أنهيت التجربة! 🎉"); setTimeout(challenge,500); }
+}
+$("rNext").addEventListener("click",next);
+
+// ---- challenge ----
 const CH=[
   ["لأن المغناطيس لا يجذب كل المعادن، فهو يجذب الحديد ولا يجذب الألمنيوم.",1],
   ["لأن العلبة خفيفة جدًّا.",0],
@@ -390,26 +334,67 @@ $("chNext").addEventListener("click",()=>{
   speak("أحسنت أيها العالم! المغناطيس يجذب الأجسام المصنوعة من الحديد، ولا يجذب البلاستيك والخشب والمطاط وبعض المعادن.");
 });
 
-// camera
+// ---- camera + hand tracking (MediaPipe) ----
+async function loadHands(){
+  if(hands) return hands;
+  const V="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+  const {FilesetResolver,HandLandmarker}=await import(V+"/vision_bundle.mjs");
+  const fs=await FilesetResolver.forVisionTasks(V+"/wasm");
+  const opt=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:d},runningMode:"VIDEO",numHands:1});
+  try{ hands=await HandLandmarker.createFromOptions(fs,opt("GPU")); }
+  catch(e){ hands=await HandLandmarker.createFromOptions(fs,opt("CPU")); }
+  return hands;
+}
+function toScreen(x,y){ // video (0..1) -> screen, with object-fit:cover and mirror
+  const L=lab.getBoundingClientRect(), vw=video.videoWidth||640, vh=video.videoHeight||480;
+  const k=Math.max(L.width/vw,L.height/vh), ox=(L.width-vw*k)/2, oy=(L.height-vh*k)/2;
+  let sx=ox+x*vw*k; if(mirror) sx=L.width-sx;
+  return [L.left+sx, L.top+oy+y*vh*k];
+}
+let miss=0;
+function loop(){
+  raf=requestAnimationFrame(loop);
+  if(!handOn||!hands||video.readyState<2) return;
+  const t=performance.now(); if(t===lastT) return; lastT=t;
+  let res; try{ res=hands.detectForVideo(video,t); }catch(e){ return; }
+  const lm=res&&res.landmarks&&res.landmarks[0];
+  if(!lm){ if(++miss===40 && !busy) hint("لا أرى يدك 🤔 ارفع يدك أمام الكاميرا ✋"); return; }
+  if(miss>=40 && !busy) hint("ممتاز! حرّك يدك نحو الأجسام 🧲");
+  miss=0;
+  const p=lm[9]; const [x,y]=toScreen(p.x,p.y);
+  sm = sm ? [sm[0]+(x-sm[0])*.45, sm[1]+(y-sm[1])*.45] : [x,y];
+  if(!busy && !mdrag){ const r=mag.getBoundingClientRect(); moveMag(sm[0], sm[1]-r.height*.1); }
+}
 async function camOn(){
   sheet("sCam",false);
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
-    const v=$("cam"); v.srcObject=stream; v.hidden=false; await v.play().catch(()=>{});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false});
+    video.srcObject=stream; video.hidden=false; await video.play().catch(()=>{});
+    const fm=stream.getVideoTracks()[0].getSettings().facingMode;
+    mirror = fm!=="environment"; video.classList.toggle("mir",mirror);
     $("fake").style.display="none";
-  }catch(e){ hint("لم تفتح الكاميرا، فجرّب على طاولة المختبر 👆"); }
+    $("load").style.display="block";
+    try{ await loadHands(); handOn=true; hint("ارفع يدك وحرّكها، فيتحرّك المغناطيس معها ✋🧲"); speak("ارفع يدك وحرّكها، فيتحرّك المغناطيس معها. قرّبه من الأجسام."); }
+    catch(e){ hint("لم يعمل تتبّع اليد، فحرّك المغناطيس بإصبعك على الشاشة 👆"); }
+    $("load").style.display="none";
+    cancelAnimationFrame(raf); loop();
+  }catch(e){ hint("لم تفتح الكاميرا، فحرّك المغناطيس بإصبعك على الشاشة 👆"); }
 }
-function camOff(){ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} $("cam").hidden=true; $("fake").style.display="block"; }
+function camOff(){ handOn=false; cancelAnimationFrame(raf); if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} video.hidden=true; $("fake").style.display="block"; }
 $("camYes").addEventListener("click",camOn);
-$("camNo").addEventListener("click",()=>sheet("sCam",false));
+$("camNo").addEventListener("click",()=>{ sheet("sCam",false); hint("حرّك المغناطيس بإصبعك نحو الأجسام 👆🧲"); });
 
-// nav
-function start(){ try{const d=document.documentElement; if(d.requestFullscreen&&matchMedia("(pointer:coarse)").matches) d.requestFullscreen().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{});}catch(e){}
-  build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);
-  speak("أهلًا يا بطل! انقر على أي جسم، وتوقّع هل سيجذبه المغناطيس، ثم جرّب، وضعه في السلة المناسبة."); }
+// ---- navigation ----
+function start(){
+  try{const d=document.documentElement; if(d.requestFullscreen&&matchMedia("(pointer:coarse)").matches) d.requestFullscreen().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{});}catch(e){}
+  build(); show("lab"); hint("حرّك يدك أمام الكاميرا، فيتحرّك المغناطيس معها ✋");
+  if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);
+  loadHands().catch(()=>{}); // start downloading early
+  speak("أهلًا يا بطل! حرّك المغناطيس بيدك نحو الأجسام، ولاحظ: هل يجذبها؟");
+}
 $("goLab").addEventListener("click",start);
 $("again").addEventListener("click",start);
-$("home1").addEventListener("click",()=>{["sPred","sObs","sRes","sCh","sCam"].forEach(s=>sheet(s,false)); camOff(); try{speechSynthesis.cancel()}catch(e){} show("home");});
+$("home1").addEventListener("click",()=>{["sRes","sCh","sCam"].forEach(s=>sheet(s,false)); clearTimeout(auto); camOff(); try{speechSynthesis.cancel()}catch(e){} show("home");});
 $("snd").addEventListener("click",()=>{sound=!sound; $("snd").textContent=sound?"🔊":"🔇"; if(!sound) try{speechSynthesis.cancel()}catch(e){}});
 $("toHome").addEventListener("click",()=>show("home"));
 }
