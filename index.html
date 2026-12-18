@@ -46,8 +46,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .bar .t{flex:1;font-weight:800;font-size:18px;text-shadow:0 1px 3px #000}
 .pill{background:var(--sun);color:var(--deep);border-radius:99px;padding:4px 12px;font-weight:800;font-size:16px}
 .icon{background:rgba(255,255,255,.92);color:var(--deep);min-width:48px;padding:6px 12px}
-#hint{position:absolute;z-index:4;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);transform:translateX(-50%);width:min(92%,520px);text-align:center;background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.obj{position:absolute;z-index:2;width:clamp(68px,17vw,104px);transform:translate(-50%,-50%);text-align:center;transition:left .45s cubic-bezier(.5,1.6,.5,1),top .45s cubic-bezier(.5,1.6,.5,1),transform .2s;touch-action:none}
+#hint{position:absolute;z-index:4;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);transform:translateX(-50%);width:min(54%,520px);text-align:center;background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:6px 14px;font-weight:800;font-size:15px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.obj{position:absolute;z-index:3;width:clamp(54px,13vmin,96px);transform:translate(-50%,-50%);text-align:center;transition:left .45s cubic-bezier(.5,1.6,.5,1),top .45s cubic-bezier(.5,1.6,.5,1),transform .2s;touch-action:none}
 .obj svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 5px rgba(0,0,0,.35))}
 .obj .nm{display:inline-block;margin-top:2px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:99px;padding:0 10px;font-size:14px;font-weight:800;white-space:nowrap}
 .obj.sel svg{filter:drop-shadow(0 0 10px var(--sun)) drop-shadow(0 0 4px var(--sun))}
@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .obj.done .nm{color:#fff}.obj.done.y .nm{background:var(--ok)}.obj.done.n .nm{background:var(--no)}
 .obj.wig{animation:wig .5s}
 @keyframes wig{25%{transform:translate(-50%,-50%) rotate(8deg)}75%{transform:translate(-50%,-50%) rotate(-8deg)}}
-#mag{position:absolute;z-index:3;width:clamp(86px,22vw,130px);transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+#mag{position:absolute;z-index:4;width:clamp(70px,17vmin,130px);transform:translate(-50%,-50%);touch-action:none;cursor:grab}
 #mag svg{width:100%;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4))}
 #mag.go{animation:glow 1s infinite}
 @keyframes glow{50%{transform:translate(-50%,-50%) scale(1.08)}}
@@ -75,13 +75,17 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .opts{display:grid;gap:8px;margin-top:10px}
 .opts button{background:#eef2f8;color:var(--ink);text-align:start}
 .opts button.r{background:#d7f3e1;outline:3px solid var(--ok)}.opts button.w{background:#fde0df;outline:3px solid var(--red)}
-.pill.pop{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.5)}}
-.fx{position:fixed;z-index:20;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
-.gain{font-size:22px;font-weight:800;color:#e0a100}
-.medal{font-size:80px;line-height:1;margin-top:6px;animation:bob 2.2s ease-in-out infinite}
-.score{display:inline-block;background:#fff;border-radius:99px;padding:4px 18px;font-weight:800;font-size:22px;margin:4px 0}
+.bins{position:absolute;z-index:2;inset:calc(max(10px,env(safe-area-inset-top)) + 58px) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;justify-content:space-between;pointer-events:none}
+.bin{position:relative;pointer-events:auto;width:19%;height:100%;border-radius:14px 14px 30px 30px;border:4px solid;display:flex;flex-direction:column;align-items:center;padding:6px 4px;box-shadow:0 8px 16px rgba(0,0,0,.25);transition:transform .2s}
+.bin h3{margin:0;font-size:15px;line-height:1.25;color:#fff;border-radius:10px;padding:2px 8px;text-align:center}
+.bin.y{background:repeating-linear-gradient(45deg,#c8f0d6 0 10px,#b3e6c4 10px 20px);border-color:var(--ok)}.bin.y h3{background:var(--ok)}
+.bin.n{background:repeating-linear-gradient(45deg,#e3e8ee 0 10px,#d3dae2 10px 20px);border-color:var(--no)}.bin.n h3{background:var(--no)}
+.bin .in{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;flex:1;gap:2px;margin-top:4px}
+.bin .in svg{width:clamp(28px,8vmin,46px);height:clamp(28px,8vmin,46px)}
+.bin.ready{animation:glow2 1s infinite}
+.bin.over{transform:scale(1.06)}
+@keyframes glow2{50%{box-shadow:0 0 0 6px var(--sun),0 8px 16px rgba(0,0,0,.25)}}
+.obj.drag{transition:none;z-index:6;cursor:grabbing}
 /* end */
 #end{background:linear-gradient(#7fd3ff,#bdeaff 50%,#fff3b8);color:var(--deep);overflow:auto;align-items:center;text-align:center}
 #end h1{color:var(--red);-webkit-text-stroke:2px #fff;paint-order:stroke fill;font-size:clamp(28px,6vw,40px);margin:10px 0 4px;line-height:1.15}
@@ -91,6 +95,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .col.y h3{background:var(--ok)}.col.n h3{background:var(--no)}
 .col ul{list-style:none;margin:0;padding:0;font-weight:800;line-height:1.9}
 .rule{background:#fff;color:var(--deep);border-radius:20px;padding:12px 16px;font-weight:800;font-size:19px;max-width:620px;margin:6px 0 14px}
+#rot{display:none;position:absolute;inset:0;z-index:30;background:linear-gradient(#7fd3ff,#fff3b8);color:var(--deep);flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:24px;padding:20px}
+#rot b{font-size:70px;line-height:1.2;display:inline-block;animation:turn 2s ease-in-out infinite}
+@keyframes turn{40%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#lab #rot{display:flex}}
+@media (max-height:520px){.big{font-size:32px}.card{padding:10px 14px 10px}.card h2{font-size:20px}.card p{margin:3px 0}.row{margin-top:6px}.why{font-size:16px;padding:6px 10px}}
+@media (orientation:landscape) and (max-height:620px){
+  #home.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:10px;align-content:center;justify-items:center}
+  #home .stage{grid-row:1/5;width:min(40vw,74vh)}
+  #home h1{font-size:clamp(26px,6vh,40px)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -103,12 +117,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <span class="fl" style="top:6%;left:2%;animation-delay:-1s"><svg viewBox="0 0 100 100"><use href="#clip"/></svg></span>
     <span class="fl" style="bottom:4%;right:0;animation-delay:-2s"><svg viewBox="0 0 100 100"><use href="#screw"/></svg></span>
     <span class="fl" style="bottom:2%;left:4%;animation-delay:-.5s"><svg viewBox="0 0 100 100"><use href="#ispoon"/></svg></span>
-    <span class="sp" style="top:40%;right:-2%">✨</span><span class="sp" style="top:44%;left:-2%;animation-delay:-.8s">⭐</span><span class="sp" style="top:-4%;left:44%;animation-delay:-.4s">✨</span>
+    <span class="sp" style="top:40%;right:-2%">✨</span><span class="sp" style="top:44%;left:-2%;animation-delay:-.8s">✨</span><span class="sp" style="top:-4%;left:44%;animation-delay:-.4s">✨</span>
     <svg class="hero" viewBox="0 0 120 120"><use href="#magnetFace"/></svg>
   </div>
   <div class="bubble">أهلًا يا بطل! أنا المغناطيس العجيب 👋 هيا نكتشف معًا ماذا أجذب!</div>
   <h1>مختبر المغناطيس العجيب</h1>
-  <div class="how"><span><b>🤔</b>أتوقّع</span><span><b>🧲</b>أجرّب</span><span><b>💡</b>أكتشف</span></div>
+  <div class="how"><span><b>🤔</b>أتوقّع</span><span><b>🧲</b>أجرّب</span><span><b>🧺</b>أصنّف</span></div>
   <button id="goLab">▶️ ابدأ اللعب</button>
 </section>
 
@@ -116,25 +130,27 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <section id="lab" class="screen">
   <div id="fake"></div>
   <video id="cam" playsinline muted autoplay hidden></video>
-  <div class="bar"><button class="icon" id="home1" aria-label="الرئيسية">🏠</button><span class="t">تحدّي الجذب العجيب 🧲</span><span class="pill" id="count">٠ من ٨</span><span class="pill" id="stars">⭐ ٠</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></div>
+  <div class="bar"><button class="icon" id="home1" aria-label="الرئيسية">🏠</button><span class="t">تحدّي الجذب العجيب 🧲</span><span class="pill" id="count">٠ من ٨</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></div>
   <div id="hint">انقر على أي جسم لتبدأ التجربة 👆</div>
   <div id="objs"></div>
+  <div class="bins">
+    <div class="bin y" id="binY" data-y="1"><h3>🧲 يجذبها المغناطيس</h3><div class="in"></div></div>
+    <div class="bin n" id="binN" data-y="0"><h3>🚫 لا يجذبها المغناطيس</h3><div class="in"></div></div>
+  </div>
+  <div id="rot"><b>📱</b><p>لفّ الجهاز بالعرض لتبدأ اللعب</p></div>
   <div id="mag" aria-label="المغناطيس"><svg viewBox="0 0 100 110"><use href="#magnetU" transform="rotate(180 50 55)"/></svg></div>
 </section>
 
 <!-- END -->
 <section id="end" class="screen">
-  <div class="medal" id="medal">🏆</div>
-  <h1 id="lvl">بطل المغناطيس!</h1>
-  <div class="score" id="final"></div>
-  <p id="lvlMsg" style="font-weight:800;margin:4px 0"></p>
+  <h1>🎉 أحسنت أيها العالِم!</h1>
   <p style="font-weight:800">هذا ما اكتشفته في المختبر:</p>
   <div class="cols">
     <div class="col y"><h3>🧲 يجذبها المغناطيس</h3><ul id="lY"></ul></div>
     <div class="col n"><h3>🚫 لا يجذبها المغناطيس</h3><ul id="lN"></ul></div>
   </div>
   <div class="rule">المغناطيس يجذب الأجسام المصنوعة من الحديد، ولا يجذب البلاستيك والخشب والمطاط وبعض المعادن مثل الألمنيوم.</div>
-  <div class="row" style="width:100%;max-width:620px"><button class="b2" id="again">العب مرة أخرى 🔁</button><button class="bo" id="toHome">البداية 🏠</button></div>
+  <div class="row" style="width:100%;max-width:620px"><button class="b2" id="again">جرّب مرة أخرى 🔁</button><button class="bo" id="toHome">البداية 🏠</button></div>
 </section>
 
 <!-- SHEETS -->
@@ -145,10 +161,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div class="row"><button class="b1" data-p="1">نعم، سينجذب 🧲</button><button class="bo" data-p="0">لا، لن ينجذب 🚫</button></div>
 </div></div>
 
+<div class="sheet" id="sObs"><div class="card">
+  <div class="big" id="oIcon"></div>
+  <h2 id="oT"></h2>
+  <p id="oP"></p>
+  <div class="row"><button class="b2" id="oNext">الآن ضعه في السلة المناسبة 🧺</button></div>
+</div></div>
+
 <div class="sheet" id="sRes"><div class="card">
   <div class="big" id="rIcon"></div>
   <h2 id="rT"></h2>
-  <p id="rP"></p>
   <p class="why" id="rW"></p>
   <div class="row"><button class="b2" id="rNext">التالي ⬅️</button></div>
 </div></div>
@@ -187,32 +209,33 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
 <script>
 {
-
-
 const OBJS = [
-  {id:"nail",  name:"مسمار",        yes:1, why:"انجذب المسمار لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
-  {id:"pspoon",name:"ملعقة بلاستيك", yes:0, why:"لم تنجذب الملعقة لأنها مصنوعة من البلاستيك، والمغناطيس لا يجذب البلاستيك."},
-  {id:"clip",  name:"مشبك ورق",      yes:1, why:"انجذب مشبك الورق لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
-  {id:"pencil",name:"قلم خشبي",      yes:0, why:"لم ينجذب القلم لأنه مصنوع من الخشب، والمغناطيس لا يجذب الخشب."},
-  {id:"ispoon",name:"ملعقة حديد",    yes:1, why:"انجذبت الملعقة لأنها مصنوعة من الحديد، والمغناطيس يجذب الحديد."},
-  {id:"eraser",name:"ممحاة",         yes:0, why:"لم تنجذب الممحاة لأنها مصنوعة من المطاط، والمغناطيس لا يجذب المطاط."},
-  {id:"screw", name:"برغي",          yes:1, why:"انجذب البرغي لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
-  {id:"can",   name:"علبة ألمنيوم",  yes:0, why:"لم تنجذب العلبة! هي مصنوعة من الألمنيوم، وهو معدن، لكن المغناطيس لا يجذب كل المعادن."}
+  {id:"nail",  name:"المسمار",        short:"مسمار",        yes:1, mat:"الحديد"},
+  {id:"pspoon",name:"ملعقة البلاستيك", short:"ملعقة بلاستيك", f:1, yes:0, mat:"البلاستيك"},
+  {id:"clip",  name:"مشبك الورق",      short:"مشبك ورق",      yes:1, mat:"الحديد"},
+  {id:"pencil",name:"القلم الخشبي",    short:"قلم خشبي",      yes:0, mat:"الخشب"},
+  {id:"ispoon",name:"ملعقة الحديد",    short:"ملعقة حديد", f:1, yes:1, mat:"الحديد"},
+  {id:"eraser",name:"الممحاة",         short:"ممحاة", f:1, yes:0, mat:"المطاط"},
+  {id:"screw", name:"البرغي",          short:"برغي",          yes:1, mat:"الحديد"},
+  {id:"can",   name:"علبة الألمنيوم",  short:"علبة ألمنيوم",  yes:0, mat:"الألمنيوم"}
 ];
-const POS = [[18,52],[50,50],[82,52],[30,68],[70,68],[16,84],[50,84],[84,84]];
+const why = o => o.yes
+  ? `${o.name} ${o.f?"مصنوعة":"مصنوع"} من ${o.mat}، والمغناطيس يجذب الحديد.`
+  : o.id==="can" ? "علبة الألمنيوم مصنوعة من معدن، لكن المغناطيس لا يجذب كل المعادن، فهو لا يجذب الألمنيوم."
+  : `${o.name} ${o.f?"مصنوعة":"مصنوع"} من ${o.mat}، والمغناطيس لا يجذب ${o.mat}.`;
+const POS = [[29,56],[43,56],[57,56],[71,56],[29,82],[43,82],[57,82],[71,82]];
 const AR = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const $ = id => document.getElementById(id);
+const mag=$("mag"), lab=$("lab");
 
-let stars = 0, chTry = 0, cur = null, pred = null, busy = false, sound = true, done = {}, stream = null, actx = null;
-
-
+let cur=null, pred=null, phase="pick", busy=false, sound=true, done={}, stream=null, actx=null;
 
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));}
 function sheet(id,on){$(id).classList.toggle("on",on);}
-
+function hint(t){$("hint").textContent=t;}
 function speak(t){
   if(!sound) return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.9;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\u0600-\u06FF\s،.!؟:]/g," "));u.lang="ar-SA";u.rate=.9;
     const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){}
 }
 function tone(kind){
@@ -225,96 +248,123 @@ function tone(kind){
       o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3);});
   }catch(e){}
 }
+const pic = (id,w) => `<svg viewBox="0 0 100 100" width="${w}" height="${w}"><use href="#${id}"/></svg>`;
+const el = i => $("o-"+OBJS[i].id);
+function place(i){ el(i).style.left=POS[i][0]+"%"; el(i).style.top=POS[i][1]+"%"; }
+function setPct(node,x,y){const L=lab.getBoundingClientRect(); node.style.left=((x-L.left)/L.width*100)+"%"; node.style.top=((y-L.top)/L.height*100)+"%";}
 
-function addStar(){stars++; const p=$("stars"); p.textContent="⭐ "+AR(stars); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");}
-function burst(cx,cy){
-  const r=mag.getBoundingClientRect(), x=cx??r.left+r.width/2, y=cy??r.top+r.height;
-  for(let k=0;k<14;k++){const e=document.createElement("span");e.className="fx";e.textContent=["✨","⭐","🎉","💫"][k%4];
-    e.style.left=x+"px";e.style.top=y+"px";const a=Math.random()*6.28,d=60+Math.random()*90;
-    e.style.setProperty("--dx",Math.cos(a)*d+"px");e.style.setProperty("--dy",Math.sin(a)*d+"px");
-    document.body.appendChild(e);setTimeout(()=>e.remove(),1000);}
-}
-// build objects
 function build(){
-  $("objs").innerHTML = OBJS.map((o,i)=>`<div class="obj" id="o-${o.id}" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><svg viewBox="0 0 100 100"><use href="#${o.id}"/></svg><span class="nm">${o.name}</span></div>`).join("");
-  document.querySelectorAll(".obj").forEach(el=>el.addEventListener("click",()=>pick(+el.dataset.i)));
-  done={}; cur=null; busy=false; stars=0; chTry=0; $("stars").textContent="⭐ ٠"; count(); magHome(false);
-  $("hint").textContent="انقر على أي جسم لتبدأ التجربة 👆";
+  $("objs").innerHTML = OBJS.map((o,i)=>`<div class="obj" id="o-${o.id}" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%">${pic(o.id,"100%")}<span class="nm">${o.short}</span></div>`).join("");
+  document.querySelectorAll(".bin .in").forEach(b=>b.innerHTML="");
+  document.querySelectorAll(".obj").forEach(n=>{
+    n.addEventListener("click",()=>pick(+n.dataset.i));
+    n.addEventListener("pointerdown",objDown);
+  });
+  done={}; cur=null; pred=null; phase="pick"; busy=false; count(); magHome(false); bins(false);
+  hint("انقر على أي جسم لتبدأ التجربة 👆");
 }
 function count(){$("count").textContent=AR(Object.keys(done).length)+" من "+AR(OBJS.length);}
+function bins(on){document.querySelectorAll(".bin").forEach(b=>b.classList.toggle("ready",on));}
 
+// 1) pick + predict
 function pick(i){
-  if(busy||done[OBJS[i].id]) return;
+  if(phase!=="pick"||busy||done[OBJS[i].id]) return;
   cur=i; pred=null; tone("tap");
   document.querySelectorAll(".obj").forEach(e=>e.classList.toggle("sel",+e.dataset.i===i));
-  $("pIcon").innerHTML=`<svg viewBox="0 0 100 100" width="70" height="70"><use href="#${OBJS[i].id}"/></svg>`;
+  $("pIcon").innerHTML=pic(OBJS[i].id,70);
   $("pQ").textContent=`هل سيجذب المغناطيسُ ${OBJS[i].name}؟`;
   sheet("sPred",true); speak(`هل سيجذب المغناطيس ${OBJS[i].name}؟ توقّع قبل أن تجرّب.`);
 }
 document.querySelectorAll("#sPred [data-p]").forEach(b=>b.addEventListener("click",()=>{
-  pred=+b.dataset.p; sheet("sPred",false);
-  $("hint").textContent=`الآن اسحب المغناطيس بإصبعك نحو ${OBJS[cur].name} 🧲`;
-  $("mag").classList.add("go"); speak(`الآن اسحب المغناطيس نحو ${OBJS[cur].name}`);
+  pred=+b.dataset.p; sheet("sPred",false); phase="test";
+  hint(`اسحب المغناطيس بإصبعك نحو ${OBJS[cur].name} 🧲`);
+  mag.classList.add("go"); speak(`اسحب المغناطيس نحو ${OBJS[cur].name}`);
 }));
 
-// magnet drag
-const mag=$("mag"), lab=$("lab");
-function magHome(anim){mag.classList.toggle("back",!!anim);mag.style.left="50%";mag.style.top="30%";}
-let drag=false, off=[0,0];
+// 2) test with magnet
+function magHome(anim){mag.classList.toggle("back",!!anim);mag.style.left="50%";mag.style.top="36%";}
+let mdrag=false, off=[0,0];
 mag.addEventListener("pointerdown",e=>{
-  if(busy) return; drag=true; mag.classList.remove("back"); mag.setPointerCapture(e.pointerId);
+  if(busy) return; mdrag=true; mag.classList.remove("back");
+  try{mag.setPointerCapture(e.pointerId);}catch(_){}
   const r=mag.getBoundingClientRect(); off=[e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)];
 });
-mag.addEventListener("pointermove",e=>{
-  if(!drag) return;
-  const L=lab.getBoundingClientRect();
-  mag.style.left=((e.clientX-off[0]-L.left)/L.width*100)+"%";
-  mag.style.top=((e.clientY-off[1]-L.top)/L.height*100)+"%";
-  check();
-});
-const stop=()=>{drag=false;};
-mag.addEventListener("pointerup",stop); mag.addEventListener("pointercancel",stop);
-
+mag.addEventListener("pointermove",e=>{ if(!mdrag) return; setPct(mag,e.clientX-off[0],e.clientY-off[1]); test(); });
+const mstop=()=>{mdrag=false;}; mag.addEventListener("pointerup",mstop); mag.addEventListener("pointercancel",mstop);
 function tip(){const r=mag.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.9];}
-function check(){
-  if(cur===null||pred===null||busy) return;
-  const el=$("o-"+OBJS[cur].id), r=el.getBoundingClientRect();
-  const [tx,ty]=tip(), cx=r.left+r.width/2, cy=r.top+r.width/2;
-  if(Math.hypot(tx-cx,ty-cy) < Math.max(70,r.width*.9)) react(el,tx,ty);
+function test(){
+  if(phase!=="test"||busy) return;
+  const r=el(cur).getBoundingClientRect(), [tx,ty]=tip();
+  if(Math.hypot(tx-(r.left+r.width/2),ty-(r.top+r.width/2)) < Math.max(70,r.width*.9)) react(tx,ty);
 }
-function react(el,tx,ty){
-  busy=true; drag=false; mag.classList.remove("go");
-  const o=OBJS[cur], L=lab.getBoundingClientRect();
-  if(o.yes){
-    el.style.left=((tx-L.left)/L.width*100)+"%";
-    el.style.top=((ty-L.top+el.offsetWidth*.35)/L.height*100)+"%";
-    tone("yes");
-  } else { el.classList.add("wig"); tone("no"); setTimeout(()=>el.classList.remove("wig"),500); }
-  setTimeout(()=>result(o),o.yes?700:800);
+function react(tx,ty){
+  busy=true; mdrag=false; mag.classList.remove("go");
+  const o=OBJS[cur], n=el(cur);
+  if(o.yes){ setPct(n,tx,ty+n.offsetWidth*.35); tone("yes"); }
+  else { n.classList.add("wig"); tone("no"); setTimeout(()=>n.classList.remove("wig"),500); }
+  setTimeout(observe,o.yes?750:850);
 }
-function result(o){
-  const right = pred===o.yes;
-  if(right) addStar();
-  if(o.yes) burst();
-  $("rIcon").textContent = o.yes?"🧲✨":"🚫";
-  $("rT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
-  $("rP").innerHTML = right?"🌟 أحسنت! توقّعك صحيح. <span class=\"gain\">+⭐</span>":"🤔 توقّعك لم يكن صحيحًا، لا بأس! العالِم يتعلّم من التجربة.";
-  $("rW").textContent = o.why;
-  sheet("sRes",true); speak((right?"أحسنت! توقعك صحيح. ":"لا بأس! ")+o.why);
+function observe(){
+  const o=OBJS[cur], right=pred===o.yes;
+  $("oIcon").textContent = o.yes?"🧲✨":"🚫";
+  $("oT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
+  $("oP").textContent = right?"توقّعك صحيح 👍":"توقّعك لم يكن صحيحًا، والتجربة أخبرتنا بالجواب 👀";
+  sheet("sObs",true); speak($("oT").textContent+". "+$("oP").textContent+". الآن ضعه في السلة المناسبة.");
+}
+
+// 3) sort into a basket
+$("oNext").addEventListener("click",()=>{
+  sheet("sObs",false); place(cur); magHome(true);
+  phase="sort"; busy=false; bins(true);
+  hint(`اسحب ${OBJS[cur].name} بإصبعك إلى السلة المناسبة 🧺`);
+});
+let odrag=null, ooff=[0,0];
+function objDown(e){
+  const i=+e.currentTarget.dataset.i;
+  if(phase!=="sort"||i!==cur||busy) return;
+  e.preventDefault(); odrag=e.currentTarget; odrag.classList.add("drag");
+  try{odrag.setPointerCapture(e.pointerId);}catch(_){}
+  const r=odrag.getBoundingClientRect(); ooff=[e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)];
+  odrag.addEventListener("pointermove",objMove); odrag.addEventListener("pointerup",objUp); odrag.addEventListener("pointercancel",objUp);
+}
+function overBin(x,y){return [...document.querySelectorAll(".bin")].find(b=>{const r=b.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom;});}
+function objMove(e){
+  if(!odrag) return; const x=e.clientX-ooff[0], y=e.clientY-ooff[1]; setPct(odrag,x,y);
+  const b=overBin(x,y); document.querySelectorAll(".bin").forEach(k=>k.classList.toggle("over",k===b));
+}
+function objUp(e){
+  if(!odrag) return; const n=odrag; odrag=null; n.classList.remove("drag");
+  n.removeEventListener("pointermove",objMove); n.removeEventListener("pointerup",objUp); n.removeEventListener("pointercancel",objUp);
+  document.querySelectorAll(".bin").forEach(k=>k.classList.remove("over"));
+  const b=overBin(e.clientX-ooff[0],e.clientY-ooff[1]);
+  if(!b){ place(cur); return; }
+  sorted(+b.dataset.y,b);
+}
+function sorted(y,b){
+  const o=OBJS[cur]; busy=true;
+  if(y===o.yes){
+    tone("yes"); el(cur).style.display="none";
+    b.querySelector(".in").insertAdjacentHTML("beforeend",pic(o.id,34));
+    $("rIcon").textContent="✅"; $("rT").textContent="صحيح! وضعته في السلة المناسبة.";
+    $("rW").textContent=why(o); $("rNext").textContent="التالي ⬅️"; $("rNext").dataset.ok="1";
+  } else {
+    tone("no"); place(cur);
+    $("rIcon").textContent="🤔"; $("rT").textContent="فكّر مرة أخرى!";
+    $("rW").textContent=`هل جذب المغناطيسُ ${o.name} عندما قرّبته منه؟ اسحبه إلى السلة الأخرى.`;
+    $("rNext").textContent="حاول مرة أخرى 🔁"; $("rNext").dataset.ok="0";
+  }
+  sheet("sRes",true); speak($("rT").textContent+" "+$("rW").textContent);
 }
 $("rNext").addEventListener("click",()=>{
-  const o=OBJS[cur], el=$("o-"+o.id), i=cur;
-  sheet("sRes",false); done[o.id]=1; count();
-  el.classList.remove("sel"); el.classList.add("done",o.yes?"y":"n");
-  el.querySelector(".nm").textContent = o.name+(o.yes?" ✔ يجذب":" ✘ لا يجذب");
-  el.style.left=POS[i][0]+"%"; el.style.top=POS[i][1]+"%";
-  magHome(true); cur=null; busy=false;
+  sheet("sRes",false); busy=false;
+  if($("rNext").dataset.ok!=="1"){ hint(`اسحب ${OBJS[cur].name} إلى السلة المناسبة 🧺`); return; }
+  done[OBJS[cur].id]=1; count(); bins(false); cur=null; phase="pick";
   const left=OBJS.length-Object.keys(done).length;
-  $("hint").textContent = left?`رائع! بقي ${AR(left)} ${left>2&&left<11?"أجسام":"جسم"}. انقر على جسم آخر 👆`:"أنهيت التجربة! 🎉";
+  hint(left?`رائع! بقي ${AR(left)} ${left>2?"أجسام":"جسم"}. انقر على جسم آخر 👆`:"أنهيت التجربة! 🎉");
   if(!left) setTimeout(challenge,500);
 });
 
-// challenge
+// 4) challenge
 const CH=[
   ["لأن المغناطيس لا يجذب كل المعادن، فهو يجذب الحديد ولا يجذب الألمنيوم.",1],
   ["لأن العلبة خفيفة جدًّا.",0],
@@ -325,10 +375,8 @@ function challenge(){
   $("chO").innerHTML=CH.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join("");
   $("chO").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     const ok=CH[+b.dataset.c][1];
-    chTry++; if(ok&&chTry===1) addStar();
-    b.classList.add(ok?"r":"w");
-    $("chW").hidden=false;
-    $("chW").textContent= ok?"🌟 أحسنت! الألمنيوم معدن، لكن المغناطيس يجذب الحديد فقط، ولا يجذب كل المعادن.":"🤔 فكّر مرة أخرى: هل يجذب المغناطيس كل المعادن؟";
+    b.classList.add(ok?"r":"w"); $("chW").hidden=false;
+    $("chW").textContent= ok?"أحسنت! الألمنيوم معدن، لكن المغناطيس يجذب الحديد، ولا يجذب كل المعادن.":"فكّر مرة أخرى: هل يجذب المغناطيس كل المعادن؟";
     speak($("chW").textContent); tone(ok?"yes":"no");
     if(ok){$("chNext").hidden=false;$("chO").querySelectorAll("button").forEach(x=>x.disabled=true);}
   }));
@@ -336,15 +384,10 @@ function challenge(){
 }
 $("chNext").addEventListener("click",()=>{
   sheet("sCh",false);
-  $("lY").innerHTML=OBJS.filter(o=>o.yes).map(o=>`<li>${o.name}</li>`).join("");
-  $("lN").innerHTML=OBJS.filter(o=>!o.yes).map(o=>`<li>${o.name}</li>`).join("");
-  const T=OBJS.length+1;
-  $("final").textContent="⭐ "+AR(stars)+" من "+AR(T);
-  if(stars>=7){$("medal").textContent="🏆";$("lvl").textContent="بطل المغناطيس!";$("lvlMsg").textContent="رائع! أصبحت بطل المغناطيس 🎉";}
-  else if(stars>=4){$("medal").textContent="🥈";$("lvl").textContent="مستكشف المغناطيس!";$("lvlMsg").textContent="أحسنت! العب مرة أخرى لتصبح بطل المغناطيس 🏆";}
-  else {$("medal").textContent="🌱";$("lvl").textContent="عالِم صغير!";$("lvlMsg").textContent="بداية جميلة! العب مرة أخرى واجمع نجومًا أكثر ⭐";}
-  camOff(); show("end"); tone("yes"); setTimeout(()=>{const m=$("medal").getBoundingClientRect();burst(m.left+m.width/2,m.top+m.height/2);},150);
-  speak($("lvl").textContent+" "+$("lvlMsg").textContent.replace(/[🎉🏆⭐]/g,"")+" المغناطيس يجذب الأجسام المصنوعة من الحديد.");
+  $("lY").innerHTML=OBJS.filter(o=>o.yes).map(o=>`<li>${o.short}</li>`).join("");
+  $("lN").innerHTML=OBJS.filter(o=>!o.yes).map(o=>`<li>${o.short}</li>`).join("");
+  camOff(); show("end"); tone("yes");
+  speak("أحسنت أيها العالم! المغناطيس يجذب الأجسام المصنوعة من الحديد، ولا يجذب البلاستيك والخشب والمطاط وبعض المعادن.");
 });
 
 // camera
@@ -354,21 +397,21 @@ async function camOn(){
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
     const v=$("cam"); v.srcObject=stream; v.hidden=false; await v.play().catch(()=>{});
     $("fake").style.display="none";
-  }catch(e){
-    $("hint").textContent="لم تفتح الكاميرا، فجرّب على طاولة المختبر 👆";
-  }
+  }catch(e){ hint("لم تفتح الكاميرا، فجرّب على طاولة المختبر 👆"); }
 }
 function camOff(){ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} $("cam").hidden=true; $("fake").style.display="block"; }
 $("camYes").addEventListener("click",camOn);
 $("camNo").addEventListener("click",()=>sheet("sCam",false));
 
 // nav
-$("goLab").addEventListener("click",()=>{ build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);
-  speak("أهلًا يا بطل! انقر على أي جسم، وتوقع هل سيجذبه المغناطيس، ثم جرّب.");});
-$("home1").addEventListener("click",()=>{["sPred","sRes","sCh","sCam"].forEach(s=>sheet(s,false)); camOff(); try{speechSynthesis.cancel()}catch(e){} show("home");});
+function start(){ try{const d=document.documentElement; if(d.requestFullscreen&&matchMedia("(pointer:coarse)").matches) d.requestFullscreen().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{});}catch(e){}
+  build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);
+  speak("أهلًا يا بطل! انقر على أي جسم، وتوقّع هل سيجذبه المغناطيس، ثم جرّب، وضعه في السلة المناسبة."); }
+$("goLab").addEventListener("click",start);
+$("again").addEventListener("click",start);
+$("home1").addEventListener("click",()=>{["sPred","sObs","sRes","sCh","sCam"].forEach(s=>sheet(s,false)); camOff(); try{speechSynthesis.cancel()}catch(e){} show("home");});
 $("snd").addEventListener("click",()=>{sound=!sound; $("snd").textContent=sound?"🔊":"🔇"; if(!sound) try{speechSynthesis.cancel()}catch(e){}});
 $("toHome").addEventListener("click",()=>show("home"));
-$("again").addEventListener("click",()=>{build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);});
 }
 </script>
 </body>
