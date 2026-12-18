@@ -124,7 +124,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   </div>
   <div class="bubble">أهلًا يا بطل! أنا المغناطيس العجيب 👋 هيا نكتشف معًا ماذا أجذب!</div>
   <h1>مختبر المغناطيس العجيب</h1>
-  <div class="how"><span><b>✋</b>أحرّك المغناطيس بيدي</span><span><b>👀</b>ألاحظ</span><span><b>🧺</b>أصنّف</span></div>
+  <div class="how"><span><b>✋</b>أحرّك المغناطيس بيدي</span><span><b>👀</b>ألاحظ</span><span><b>💡</b>أعرف السبب</span></div>
   <button id="goLab">▶️ ابدأ اللعب</button>
 </section>
 
@@ -160,7 +160,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div class="sheet" id="sRes"><div class="card">
   <div class="big" id="rIcon"></div>
   <h2 id="rT"></h2>
-  <div class="row"><button class="b2" id="rNext">التالي ⬅️</button></div>
+  <p class="why" id="rW"></p>
+  <div class="row"><button class="b2" id="rNext">تخطَّ ⏭️</button></div>
 </div></div>
 
 <div class="sheet" id="sCh"><div class="card">
@@ -292,11 +293,13 @@ function toBin(i){
 function result(o){
   $("rIcon").textContent = o.yes?"🧲✨":"🚫";
   $("rT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
-  sheet("sRes",true); speak($("rT").textContent);
-  clearTimeout(auto); auto=setTimeout(next,4000);
+  $("rW").textContent = "💡 السبب: "+why(o);
+  sheet("sRes",true); speak($("rT").textContent+". السبب: "+why(o));
+  clearTimeout(auto); auto=setTimeout(next,10000);
 }
 function next(){
   clearTimeout(auto); if(!$("sRes").classList.contains("on")) return;
+  try{speechSynthesis.cancel()}catch(e){}
   sheet("sRes",false); magHome();
   const left=OBJS.length-Object.keys(done).length;
   if(left){ hint(`رائع! بقي ${AR(left)} ${left>2?"أجسام":"جسم"}. قرّب المغناطيس من جسم آخر ✋🧲`); setTimeout(()=>{busy=false;},600); }
