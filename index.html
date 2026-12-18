@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مختبر المغناطيس العجيب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#16325c;--deep2:#0f2444;--sun:#ffc928;--red:#e53935;--ok:#2e9e5b;--no:#6b7785;--card:#fff;--ink:#1b2433}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:17px/1.6 Tajawal,system-ui,sans-serif;background:var(--deep);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:48px;padding:10px 18px;font-weight:800}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+/* home */
+#home{background:radial-gradient(circle at 50% 30%,#24508f,var(--deep) 60%,var(--deep2));overflow:auto;align-items:center;text-align:center}
+#home h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:8px 0 2px;color:var(--sun)}
+#home .hero{width:min(42vw,190px);margin:4px auto;animation:bob 2.6s ease-in-out infinite}
+#home p.hi{margin:0 auto 14px;max-width:30em;font-size:18px}
+.steps{display:grid;gap:12px;width:100%;max-width:560px}
+.step{display:flex;align-items:center;gap:14px;text-align:start;background:#fff;color:var(--ink);border-radius:22px;padding:12px 16px;min-height:76px;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.step b{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--deep);font-size:22px}
+.step span{display:block}.step small{display:block;color:#56607a;font-weight:500;font-size:15px;line-height:1.35}
+.step strong{font-size:19px}
+.step.off{opacity:.55;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+/* lab */
+#lab{padding:0}
+#cam,#fake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fake{background:linear-gradient(#cfe3f7 0 42%,#b98552 42% 44%,#d9a066 44%);display:block}
+#fake::after{content:"";position:absolute;left:0;right:0;top:44%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(120,70,30,.12) 120px 124px)}
+.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(rgba(15,36,68,.92),rgba(15,36,68,0))}
+.bar .t{flex:1;font-weight:800;font-size:18px;text-shadow:0 1px 3px #000}
+.pill{background:var(--sun);color:var(--deep);border-radius:99px;padding:4px 12px;font-weight:800;font-size:16px}
+.icon{background:rgba(255,255,255,.92);color:var(--deep);min-width:48px;padding:6px 12px}
+#hint{position:absolute;z-index:4;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);transform:translateX(-50%);width:min(92%,520px);text-align:center;background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:8px 14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.obj{position:absolute;z-index:2;width:clamp(68px,17vw,104px);transform:translate(-50%,-50%);text-align:center;transition:left .45s cubic-bezier(.5,1.6,.5,1),top .45s cubic-bezier(.5,1.6,.5,1),transform .2s;touch-action:none}
+.obj svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 5px rgba(0,0,0,.35))}
+.obj .nm{display:inline-block;margin-top:2px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:99px;padding:0 10px;font-size:14px;font-weight:800;white-space:nowrap}
+.obj.sel svg{filter:drop-shadow(0 0 10px var(--sun)) drop-shadow(0 0 4px var(--sun))}
+.obj.sel .nm{background:var(--sun)}
+.obj.done .nm{color:#fff}.obj.done.y .nm{background:var(--ok)}.obj.done.n .nm{background:var(--no)}
+.obj.wig{animation:wig .5s}
+@keyframes wig{25%{transform:translate(-50%,-50%) rotate(8deg)}75%{transform:translate(-50%,-50%) rotate(-8deg)}}
+#mag{position:absolute;z-index:3;width:clamp(86px,22vw,130px);transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+#mag svg{width:100%;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4))}
+#mag.go{animation:glow 1s infinite}
+@keyframes glow{50%{transform:translate(-50%,-50%) scale(1.08)}}
+#mag.back{transition:left .4s,top .4s}
+/* sheets */
+.sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;display:none;justify-content:center;padding:0 10px max(10px,env(safe-area-inset-bottom))}
+.sheet.on{display:flex}
+.card{width:min(100%,560px);background:var(--card);color:var(--ink);border-radius:26px;padding:18px 18px 16px;text-align:center;box-shadow:0 -6px 30px rgba(0,0,0,.35);animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.card h2{margin:0 0 6px;font-size:24px;line-height:1.2}
+.card p{margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.row button{flex:1 1 200px}
+.b1{background:var(--deep);color:#fff}.b2{background:var(--sun);color:var(--deep)}.bo{background:#eef2f8;color:var(--deep)}
+.why{background:#fff7d6;border-radius:16px;padding:10px 12px;font-weight:800;font-size:18px}
+.big{font-size:44px;line-height:1}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{background:#eef2f8;color:var(--ink);text-align:start}
+.opts button.r{background:#d7f3e1;outline:3px solid var(--ok)}.opts button.w{background:#fde0df;outline:3px solid var(--red)}
+/* end */
+#end{background:var(--deep);overflow:auto;align-items:center;text-align:center}
+#end h1{color:var(--sun);font-size:clamp(28px,6vw,40px);margin:10px 0 4px;line-height:1.15}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:620px;margin:10px 0}
+.col{background:#fff;color:var(--ink);border-radius:22px;padding:12px}
+.col h3{margin:0 0 6px;font-size:19px;border-radius:12px;padding:4px;color:#fff}
+.col.y h3{background:var(--ok)}.col.n h3{background:var(--no)}
+.col ul{list-style:none;margin:0;padding:0;font-weight:800;line-height:1.9}
+.rule{background:var(--sun);color:var(--deep);border-radius:20px;padding:12px 16px;font-weight:800;font-size:19px;max-width:620px;margin:6px 0 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen on">
+  <svg class="hero" viewBox="0 0 120 120" aria-hidden="true"><use href="#magnetFace"/></svg>
+  <h1>مختبر المغناطيس العجيب</h1>
+  <p class="hi">أهلًا يا بطل! أنا المغناطيس العجيب، هيا نكتشف معًا ماذا أجذب!</p>
+  <div class="steps">
+    <a class="step" href="#" id="goLab"><b>١</b><span><strong>🧲 أجرّب: تحدّي الجذب العجيب</strong><small>افتح الكاميرا، وجرّب المغناطيس على الأجسام فوق طاولتك.</small></span></a>
+    <a class="step" id="lFrame" target="_blank" rel="noopener"><b>٢</b><span><strong>🌍 أتعلّم: رحلة في عالم المغناطيس</strong><small>ادخل غرفة المغناطيس في FrameVR، واقرأ لوحات الدرس.</small></span></a>
+    <a class="step" id="lVideo" target="_blank" rel="noopener"><b>٣</b><span><strong>🎬 أشاهد: سرّ المغناطيس</strong><small>شاهد الفيديو لتتذكّر ماذا يجذب المغناطيس.</small></span></a>
+    <a class="step" id="lQuiz" target="_blank" rel="noopener"><b>٤</b><span><strong>✅ أتحقّق: مهمة بطل المغناطيس</strong><small>أجب عن أسئلة التقويم، وميّز ما يجذبه المغناطيس.</small></span></a>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab" class="screen">
+  <div id="fake"></div>
+  <video id="cam" playsinline muted autoplay hidden></video>
+  <div class="bar"><button class="icon" id="home1" aria-label="الرئيسية">🏠</button><span class="t">تحدّي الجذب العجيب 🧲</span><span class="pill" id="count">٠ من ٨</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></div>
+  <div id="hint">انقر على أي جسم لتبدأ التجربة 👆</div>
+  <div id="objs"></div>
+  <div id="mag" aria-label="المغناطيس"><svg viewBox="0 0 100 110"><use href="#magnetU" transform="rotate(180 50 55)"/></svg></div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen">
+  <h1>🏆 أحسنت أيها العالِم!</h1>
+  <p>هذا ما اكتشفته في المختبر:</p>
+  <div class="cols">
+    <div class="col y"><h3>🧲 يجذبها المغناطيس</h3><ul id="lY"></ul></div>
+    <div class="col n"><h3>🚫 لا يجذبها المغناطيس</h3><ul id="lN"></ul></div>
+  </div>
+  <div class="rule">المغناطيس يجذب الأجسام المصنوعة من الحديد، ولا يجذب البلاستيك والخشب والمطاط وبعض المعادن مثل الألمنيوم.</div>
+  <div class="row" style="width:100%;max-width:620px"><button class="b2" id="toHome">التالي: رحلة في عالم المغناطيس ⬅️</button><button class="bo" id="again">أعد التجربة 🔁</button></div>
+</section>
+
+<!-- SHEETS -->
+<div class="sheet" id="sPred"><div class="card">
+  <div class="big" id="pIcon"></div>
+  <h2 id="pQ"></h2>
+  <p>توقّع قبل أن تجرّب:</p>
+  <div class="row"><button class="b1" data-p="1">نعم، سينجذب 🧲</button><button class="bo" data-p="0">لا، لن ينجذب 🚫</button></div>
+</div></div>
+
+<div class="sheet" id="sRes"><div class="card">
+  <div class="big" id="rIcon"></div>
+  <h2 id="rT"></h2>
+  <p id="rP"></p>
+  <p class="why" id="rW"></p>
+  <div class="row"><button class="b2" id="rNext">التالي ⬅️</button></div>
+</div></div>
+
+<div class="sheet" id="sCh"><div class="card">
+  <div class="big">🥫🤔</div>
+  <h2>تحدّي العالِم!</h2>
+  <p>علبة الألمنيوم مصنوعة من معدن، فلماذا لم ينجذبها المغناطيس؟</p>
+  <div class="opts" id="chO"></div>
+  <p class="why" id="chW" hidden></p>
+  <div class="row"><button class="b2" id="chNext" hidden>شاهد ما اكتشفته ⬅️</button></div>
+</div></div>
+
+<div class="sheet" id="sCam"><div class="card">
+  <div class="big">📷</div>
+  <h2>افتح الكاميرا</h2>
+  <p>وجّه الكاميرا نحو طاولتك، فتظهر الأجسام والمغناطيس فوقها.</p>
+  <div class="row"><button class="b1" id="camYes">افتح الكاميرا</button><button class="bo" id="camNo">جرّب بدون كاميرا</button></div>
+</div></div>
+
+<!-- DRAWINGS -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="magnetU" viewBox="0 0 100 110"><path d="M22 6v50a28 28 0 0 0 56 0V6" fill="none" stroke="#e53935" stroke-width="22"/><path d="M22 6v50a28 28 0 0 0 56 0V6" fill="none" stroke="#ff6f61" stroke-width="6" transform="translate(-5 0)" opacity=".5"/><rect x="11" y="0" width="22" height="16" rx="2" fill="#cfd8dc"/><rect x="67" y="0" width="22" height="16" rx="2" fill="#cfd8dc"/><text x="22" y="12" font-size="10" text-anchor="middle" fill="#455a64" font-weight="800">N</text><text x="78" y="12" font-size="10" text-anchor="middle" fill="#455a64" font-weight="800">S</text></symbol>
+  <symbol id="magnetFace" viewBox="0 0 120 120"><g transform="translate(10 8)"><use href="#magnetU" width="100" height="110"/></g><circle cx="45" cy="78" r="6" fill="#fff"/><circle cx="75" cy="78" r="6" fill="#fff"/><circle cx="46" cy="79" r="3" fill="#1b2433"/><circle cx="76" cy="79" r="3" fill="#1b2433"/><path d="M50 92q10 8 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="nail" viewBox="0 0 100 100"><g transform="rotate(-35 50 50)"><rect x="45" y="20" width="10" height="58" fill="#9aa3ad"/><rect x="45" y="20" width="3" height="58" fill="#c7cdd3"/><path d="M45 78L50 94L55 78Z" fill="#8a939c"/><rect x="33" y="12" width="34" height="10" rx="4" fill="#6f7a85"/></g></symbol>
+  <symbol id="clip" viewBox="0 0 100 100"><path d="M42 80V30a10 10 0 0 1 20 0v48a16 16 0 0 1-32 0V38" fill="none" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round" transform="rotate(-20 50 55)"/></symbol>
+  <symbol id="ispoon" viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><ellipse cx="50" cy="24" rx="14" ry="19" fill="#a9b2bb"/><ellipse cx="46" cy="21" rx="5" ry="9" fill="#dfe4e8"/><rect x="46" y="40" width="8" height="52" rx="4" fill="#98a1aa"/></g></symbol>
+  <symbol id="pspoon" viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><ellipse cx="50" cy="24" rx="14" ry="19" fill="#ff8a3d"/><ellipse cx="46" cy="21" rx="5" ry="9" fill="#ffc39a"/><rect x="46" y="40" width="8" height="52" rx="4" fill="#ff7a1f"/></g></symbol>
+  <symbol id="screw" viewBox="0 0 100 100"><g transform="rotate(30 50 50)"><rect x="44" y="26" width="12" height="54" fill="#8f99a3"/><g stroke="#cfd5da" stroke-width="3"><path d="M43 34l14-4M43 42l14-4M43 50l14-4M43 58l14-4M43 66l14-4M43 74l14-4"/></g><path d="M44 80L50 92L56 80Z" fill="#8f99a3"/><path d="M32 26a18 12 0 0 1 36 0Z" fill="#6f7a85"/><rect x="48" y="15" width="4" height="10" fill="#4b545d"/></g></symbol>
+  <symbol id="pencil" viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><rect x="42" y="14" width="16" height="58" fill="#ffc928"/><rect x="47" y="14" width="5" height="58" fill="#ffd95c"/><rect x="42" y="8" width="16" height="8" fill="#f48fb1"/><path d="M42 72L50 90L58 72Z" fill="#e9c08e"/><path d="M47 83L50 90L53 83Z" fill="#37474f"/></g></symbol>
+  <symbol id="eraser" viewBox="0 0 100 100"><g transform="rotate(-15 50 50)"><rect x="18" y="34" width="64" height="32" rx="8" fill="#f8a5c2"/><rect x="48" y="34" width="34" height="32" rx="0" fill="#4f8ef7"/><rect x="74" y="34" width="8" height="32" rx="4" fill="#4f8ef7"/><rect x="22" y="38" width="22" height="6" rx="3" fill="#fcd1e1"/></g></symbol>
+  <symbol id="can" viewBox="0 0 100 100"><rect x="30" y="16" width="40" height="70" rx="8" fill="#cfd6dc"/><rect x="30" y="34" width="40" height="34" fill="#e53935"/><rect x="34" y="16" width="6" height="70" fill="#eef2f5" opacity=".7"/><ellipse cx="50" cy="17" rx="20" ry="5" fill="#b0b9c1"/><text x="50" y="57" font-size="13" text-anchor="middle" fill="#fff" font-weight="800">عصير</text></symbol>
+ </defs>
+</svg>
+
+<script>
+{
+// ===== روابط الخطوات: ضعي الروابط هنا عندما تجهز =====
+const LINKS = {
+  frame: "",   // رابط FrameVR
+  video: "",   // رابط الفيديو
+  quiz:  ""    // رابط تقويم الهدف
+};
+
+const OBJS = [
+  {id:"nail",  name:"مسمار",        yes:1, why:"انجذب المسمار لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
+  {id:"pspoon",name:"ملعقة بلاستيك", yes:0, why:"لم تنجذب الملعقة لأنها مصنوعة من البلاستيك، والمغناطيس لا يجذب البلاستيك."},
+  {id:"clip",  name:"مشبك ورق",      yes:1, why:"انجذب مشبك الورق لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
+  {id:"pencil",name:"قلم خشبي",      yes:0, why:"لم ينجذب القلم لأنه مصنوع من الخشب، والمغناطيس لا يجذب الخشب."},
+  {id:"ispoon",name:"ملعقة حديد",    yes:1, why:"انجذبت الملعقة لأنها مصنوعة من الحديد، والمغناطيس يجذب الحديد."},
+  {id:"eraser",name:"ممحاة",         yes:0, why:"لم تنجذب الممحاة لأنها مصنوعة من المطاط، والمغناطيس لا يجذب المطاط."},
+  {id:"screw", name:"برغي",          yes:1, why:"انجذب البرغي لأنه مصنوع من الحديد، والمغناطيس يجذب الحديد."},
+  {id:"can",   name:"علبة ألمنيوم",  yes:0, why:"لم تنجذب العلبة! هي مصنوعة من الألمنيوم، وهو معدن، لكن المغناطيس لا يجذب كل المعادن."}
+];
+const POS = [[18,52],[50,50],[82,52],[30,68],[70,68],[16,84],[50,84],[84,84]];
+const AR = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $ = id => document.getElementById(id);
+
+let cur = null, pred = null, busy = false, sound = true, done = {}, stream = null, actx = null;
+
+// links
+[["lFrame","frame"],["lVideo","video"],["lQuiz","quiz"]].forEach(([el,k])=>{
+  const a=$(el); if(LINKS[k]){a.href=LINKS[k];} else {a.classList.add("off");a.querySelector("small").textContent="قريبًا";}
+});
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));}
+function sheet(id,on){$(id).classList.toggle("on",on);}
+
+function speak(t){
+  if(!sound) return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){}
+}
+function tone(kind){
+  if(!sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const seq = kind==="yes"?[523,659,784,1047]:kind==="no"?[330,262]:[660];
+    seq.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=kind==="yes"?"triangle":"sine";o.frequency.value=f;
+      const t=actx.currentTime+i*.11;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
+      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3);});
+  }catch(e){}
+}
+
+// build objects
+function build(){
+  $("objs").innerHTML = OBJS.map((o,i)=>`<div class="obj" id="o-${o.id}" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><svg viewBox="0 0 100 100"><use href="#${o.id}"/></svg><span class="nm">${o.name}</span></div>`).join("");
+  document.querySelectorAll(".obj").forEach(el=>el.addEventListener("click",()=>pick(+el.dataset.i)));
+  done={}; cur=null; busy=false; count(); magHome(false);
+  $("hint").textContent="انقر على أي جسم لتبدأ التجربة 👆";
+}
+function count(){$("count").textContent=AR(Object.keys(done).length)+" من "+AR(OBJS.length);}
+
+function pick(i){
+  if(busy||done[OBJS[i].id]) return;
+  cur=i; pred=null; tone("tap");
+  document.querySelectorAll(".obj").forEach(e=>e.classList.toggle("sel",+e.dataset.i===i));
+  $("pIcon").innerHTML=`<svg viewBox="0 0 100 100" width="70" height="70"><use href="#${OBJS[i].id}"/></svg>`;
+  $("pQ").textContent=`هل سيجذب المغناطيسُ ${OBJS[i].name}؟`;
+  sheet("sPred",true); speak(`هل سيجذب المغناطيس ${OBJS[i].name}؟ توقّع قبل أن تجرّب.`);
+}
+document.querySelectorAll("#sPred [data-p]").forEach(b=>b.addEventListener("click",()=>{
+  pred=+b.dataset.p; sheet("sPred",false);
+  $("hint").textContent=`الآن اسحب المغناطيس بإصبعك نحو ${OBJS[cur].name} 🧲`;
+  $("mag").classList.add("go"); speak(`الآن اسحب المغناطيس نحو ${OBJS[cur].name}`);
+}));
+
+// magnet drag
+const mag=$("mag"), lab=$("lab");
+function magHome(anim){mag.classList.toggle("back",!!anim);mag.style.left="50%";mag.style.top="30%";}
+let drag=false, off=[0,0];
+mag.addEventListener("pointerdown",e=>{
+  if(busy) return; drag=true; mag.classList.remove("back"); mag.setPointerCapture(e.pointerId);
+  const r=mag.getBoundingClientRect(); off=[e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)];
+});
+mag.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  const L=lab.getBoundingClientRect();
+  mag.style.left=((e.clientX-off[0]-L.left)/L.width*100)+"%";
+  mag.style.top=((e.clientY-off[1]-L.top)/L.height*100)+"%";
+  check();
+});
+const stop=()=>{drag=false;};
+mag.addEventListener("pointerup",stop); mag.addEventListener("pointercancel",stop);
+
+function tip(){const r=mag.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.9];}
+function check(){
+  if(cur===null||pred===null||busy) return;
+  const el=$("o-"+OBJS[cur].id), r=el.getBoundingClientRect();
+  const [tx,ty]=tip(), cx=r.left+r.width/2, cy=r.top+r.width/2;
+  if(Math.hypot(tx-cx,ty-cy) < Math.max(70,r.width*.9)) react(el,tx,ty);
+}
+function react(el,tx,ty){
+  busy=true; drag=false; mag.classList.remove("go");
+  const o=OBJS[cur], L=lab.getBoundingClientRect();
+  if(o.yes){
+    el.style.left=((tx-L.left)/L.width*100)+"%";
+    el.style.top=((ty-L.top+el.offsetWidth*.35)/L.height*100)+"%";
+    tone("yes");
+  } else { el.classList.add("wig"); tone("no"); setTimeout(()=>el.classList.remove("wig"),500); }
+  setTimeout(()=>result(o),o.yes?700:800);
+}
+function result(o){
+  const right = pred===o.yes;
+  $("rIcon").textContent = o.yes?"🧲✨":"🚫";
+  $("rT").textContent = o.yes?`المغناطيس جذب ${o.name}!`:`المغناطيس لم يجذب ${o.name}`;
+  $("rP").textContent = right?"🌟 أحسنت! توقّعك صحيح.":"🤔 توقّعك لم يكن صحيحًا، لا بأس! العالِم يتعلّم من التجربة.";
+  $("rW").textContent = o.why;
+  sheet("sRes",true); speak((right?"أحسنت! توقعك صحيح. ":"لا بأس! ")+o.why);
+}
+$("rNext").addEventListener("click",()=>{
+  const o=OBJS[cur], el=$("o-"+o.id), i=cur;
+  sheet("sRes",false); done[o.id]=1; count();
+  el.classList.remove("sel"); el.classList.add("done",o.yes?"y":"n");
+  el.querySelector(".nm").textContent = o.name+(o.yes?" ✔ يجذب":" ✘ لا يجذب");
+  el.style.left=POS[i][0]+"%"; el.style.top=POS[i][1]+"%";
+  magHome(true); cur=null; busy=false;
+  const left=OBJS.length-Object.keys(done).length;
+  $("hint").textContent = left?`رائع! بقي ${AR(left)} ${left>2&&left<11?"أجسام":"جسم"}. انقر على جسم آخر 👆`:"أنهيت التجربة! 🎉";
+  if(!left) setTimeout(challenge,500);
+});
+
+// challenge
+const CH=[
+  ["لأن المغناطيس لا يجذب كل المعادن، فهو يجذب الحديد ولا يجذب الألمنيوم.",1],
+  ["لأن العلبة خفيفة جدًّا.",0],
+  ["لأن العلبة كبيرة.",0]
+];
+function challenge(){
+  $("chW").hidden=true; $("chNext").hidden=true;
+  $("chO").innerHTML=CH.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join("");
+  $("chO").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const ok=CH[+b.dataset.c][1];
+    b.classList.add(ok?"r":"w");
+    $("chW").hidden=false;
+    $("chW").textContent= ok?"🌟 أحسنت! الألمنيوم معدن، لكن المغناطيس يجذب الحديد فقط، ولا يجذب كل المعادن.":"🤔 فكّر مرة أخرى: هل يجذب المغناطيس كل المعادن؟";
+    speak($("chW").textContent); tone(ok?"yes":"no");
+    if(ok){$("chNext").hidden=false;$("chO").querySelectorAll("button").forEach(x=>x.disabled=true);}
+  }));
+  sheet("sCh",true); speak("تحدي العالم! علبة الألمنيوم مصنوعة من معدن، فلماذا لم ينجذبها المغناطيس؟");
+}
+$("chNext").addEventListener("click",()=>{
+  sheet("sCh",false);
+  $("lY").innerHTML=OBJS.filter(o=>o.yes).map(o=>`<li>${o.name}</li>`).join("");
+  $("lN").innerHTML=OBJS.filter(o=>!o.yes).map(o=>`<li>${o.name}</li>`).join("");
+  camOff(); show("end"); tone("yes");
+  speak("أحسنت أيها العالم! المغناطيس يجذب الأجسام المصنوعة من الحديد.");
+});
+
+// camera
+async function camOn(){
+  sheet("sCam",false);
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    const v=$("cam"); v.srcObject=stream; v.hidden=false; await v.play().catch(()=>{});
+    $("fake").style.display="none";
+  }catch(e){
+    $("hint").textContent="لم تفتح الكاميرا، فجرّب على طاولة المختبر 👆";
+  }
+}
+function camOff(){ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;} $("cam").hidden=true; $("fake").style.display="block"; }
+$("camYes").addEventListener("click",camOn);
+$("camNo").addEventListener("click",()=>sheet("sCam",false));
+
+// nav
+$("goLab").addEventListener("click",e=>{e.preventDefault(); build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);
+  speak("أهلًا يا بطل! انقر على أي جسم، وتوقع هل سيجذبه المغناطيس، ثم جرّب.");});
+$("home1").addEventListener("click",()=>{["sPred","sRes","sCh","sCam"].forEach(s=>sheet(s,false)); camOff(); try{speechSynthesis.cancel()}catch(e){} show("home");});
+$("snd").addEventListener("click",()=>{sound=!sound; $("snd").textContent=sound?"🔊":"🔇"; if(!sound) try{speechSynthesis.cancel()}catch(e){}});
+$("toHome").addEventListener("click",()=>{show("home"); if(LINKS.frame) location.href=LINKS.frame;});
+$("again").addEventListener("click",()=>{build(); show("lab"); if(navigator.mediaDevices?.getUserMedia) sheet("sCam",true);});
+}
+</script>
+</body>
+</html>
